@@ -1,30 +1,23 @@
-<!doctype html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spanska för nybörjare</title>
-<meta name="claude:search" content="En app på svenska för nybörjare i spanska. Tre steg från nybörjare till fortsättningskurs. Man övar ord och fraser på ordkort med uttal och gör korta flervalsprov. Lektionerna handlar om hälsningar, presentationer, siffror, mat, resor, vardag, dåtid, åsikter och hälsa. Glosträningen repeterar ord som man missar.">
+<meta name="claude:search" content="En app på svenska för att lära sig spanska. Korta pass med lyssnande, egen återkallning, uttalsövning med mikrofon och utspridd repetition. Tre kursnivåer och glosteman.">
 <style>
-:root{--bg:#f3f7fb;--card:#fff;--ink:#14243a;--soft:#5a6b82;--blue:#1d4ed8;--sun:#ffc83d;--ok:#c9efd4;--no:#ffd5d0;color-scheme:light}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#19283f;--ink:#eef4ff;--soft:#a9b9d0;--blue:#7ea6ff;--ok:#1d5134;--no:#6b2c2a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a2b;--card:#19283f;--ink:#eef4ff;--soft:#a9b9d0;--blue:#7ea6ff;--ok:#1d5134;--no:#6b2c2a;color-scheme:dark}
+:root{--bg:#eef3ff;--card:#fff;--ink:#13204a;--soft:#56628a;--hero:#23379b;--sun:#ffc633;--ok:#c6f0d2;--no:#ffd3cc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1430;--card:#182248;--ink:#eef1ff;--soft:#aab4da;--hero:#2c43b8;--ok:#1c5236;--no:#6d2d2b;color-scheme:dark}}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif}
-main{max-width:30rem;margin:auto;padding:1.2rem}
-h1{font-size:1.8rem;margin:.3rem 0}h2{font-size:1.2rem;margin:1.6rem 0 .3rem;border-bottom:4px solid var(--sun)}p{color:var(--soft)}
-button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:.9rem 1rem;width:100%;margin:.35rem 0;text-align:left;cursor:pointer}
-button:focus-visible{border-color:var(--blue)}
-.main{background:var(--sun);color:#14243a;text-align:center;font-weight:700}
-.word{background:var(--card);border-bottom:8px solid var(--sun);border-radius:18px;padding:2.2rem 1rem;text-align:center;margin:1rem 0}
-.word b{display:block;font-size:2.2rem;color:var(--blue)}
-button.ok{background:var(--ok)}button.no{background:var(--no)}
-small{display:block;color:var(--soft)}
-</style>
-</head>
-<body><main id="app"></main>
-<script>
-// Varje rad: spanska | svenska | uttal
+main{max-width:30rem;margin:auto;padding:1rem}
+h1{font-size:1.7rem;margin:.4rem 0}h2{font-size:1.15rem;margin:1.6rem 0 .4rem}p{color:var(--soft);margin:.5rem 0}
+.hero{background:var(--hero);border-radius:28px 28px 28px 6px;padding:1.4rem;margin-bottom:1rem}.hero h1,.hero p{color:#fff}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:.85rem 1rem;width:100%;margin:.3rem 0;text-align:left;box-sizing:border-box}
+input{border-color:var(--soft)}button:focus-visible{border-color:var(--sun)}
+.main{background:var(--sun);color:#13204a;text-align:center;font-weight:700;box-shadow:0 4px 0 #c99200}
+.big{background:var(--card);border-radius:22px;padding:2rem 1rem;text-align:center;margin:.8rem 0;font-size:2rem;font-weight:700}
+.big small,button small{display:block;font-size:1rem;font-weight:400;color:var(--soft)}
+.ok{background:var(--ok)}.no{background:var(--no)}
+progress{width:100%;height:.6rem;accent-color:var(--sun)}
+</style></head><body><main id="app"></main><script>
 const L={
 "Hälsningar":"Hola|Hej|å-la;Buenos días|God morgon|boé-nås di-as;Buenas noches|God natt|boé-nas nå-tjes;Adiós|Hej då|a-diås;Por favor|Snälla|pår fa-vår;Gracias|Tack|gra-sias;Perdón|Förlåt|pär-dån",
 "Presentera dig":"Me llamo…|Jag heter…|me jamå;¿Cómo te llamas?|Vad heter du?|kåmå te jamas;Soy de Suecia|Jag är från Sverige|såj de soé-sia;¿Qué tal?|Hur är läget?|ke tal;Muy bien|Jättebra|moj bien;No entiendo|Jag förstår inte|nå en-tien-då",
@@ -37,13 +30,6 @@ const L={
 "Berätta om igår":"Fui a la playa|Jag åkte till stranden|fwi a la pla-ja;Comí pescado|Jag åt fisk|kå-mi pes-ka-då;Hablé con él|Jag pratade med honom|a-ble kån el;Vimos una película|Vi såg en film|bi-mås o-na pe-li-ko-la;Llegué tarde|Jag kom sent|je-ge tar-de;Fue muy divertido|Det var jätteroligt|fwe moj di-ver-ti-då",
 "Åsikter och samtal":"Creo que sí|Jag tror det|kre-å ke si;Estoy de acuerdo|Jag håller med|es-tåj de a-koer-då;Depende|Det beror på|de-pen-de;Me parece caro|Jag tycker det är dyrt|me pa-re-se ka-rå;¿Puede repetir, por favor?|Kan ni upprepa, tack?|poé-de re-pe-tir pår fa-vår;Me gustaría probarlo|Jag skulle vilja prova det|me gos-ta-ri-a prå-bar-lå",
 "Hälsa och problem":"Me duele la cabeza|Jag har ont i huvudet|me doé-le la ka-be-sa;Necesito un médico|Jag behöver en läkare|ne-se-si-tå on me-di-kå;He perdido mi pasaporte|Jag har tappat bort mitt pass|e per-di-då mi pa-sa-pår-te;El coche no funciona|Bilen fungerar inte|el kå-tje nå fon-siå-na;Tengo alergia|Jag är allergisk|ten-gå a-ler-chia;Llame a la policía|Ring polisen|ja-me a la på-li-si-a"};
-const app=document.getElementById('app');
-let best={};try{best=JSON.parse(localStorage.getItem('es-best'))||{}}catch(e){}
-const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const words=n=>L[n].split(';').map(x=>x.split('|'));
-function say(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('…',''));u.lang='es-ES';u.rate=.8;speechSynthesis.speak(u)}
-function add(tag,html,cls,fn){const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;if(fn)e.onclick=fn;app.append(e);return e}
-function clear(title){app.innerHTML='';add('h1',title);scrollTo(0,0)}
 const G={
 "Hemma":"la casa|huset;la cocina|köket;el dormitorio|sovrummet;la cama|sängen;la mesa|bordet;la silla|stolen;la puerta|dörren;la ventana|fönstret;la llave|nyckeln;la luz|lampan, ljuset;el baño|badrummet;la nevera|kylskåpet;el sofá|soffan;el jardín|trädgården;la toalla|handduken",
 "Familj och folk":"la madre|mamman;el padre|pappan;el hijo|sonen;la hija|dottern;el hermano|brodern;la hermana|systern;el abuelo|farfar, morfar;la abuela|farmor, mormor;el amigo|vännen;el marido|maken;la mujer|kvinnan, frun;el hombre|mannen;el niño|pojken, barnet;el vecino|grannen;el jefe|chefen",
@@ -51,46 +37,66 @@ const G={
 "Stan och resan":"la calle|gatan;la tienda|affären;el banco|banken;la farmacia|apoteket;el hospital|sjukhuset;la estación|stationen;el aeropuerto|flygplatsen;el billete|biljetten;el autobús|bussen;el tren|tåget;el barco|båten;la maleta|resväskan;el hotel|hotellet;la playa|stranden;el mercado|marknaden",
 "Verb":"ser|vara (egenskap);estar|vara (tillstånd, plats);tener|ha;hacer|göra;ir|åka, gå;venir|komma;comer|äta;beber|dricka;dormir|sova;hablar|prata;ver|se;dar|ge;saber|veta;comprar|köpa;trabajar|arbeta",
 "Beskriva":"grande|stor;pequeño|liten;bueno|bra;malo|dålig;caro|dyr;barato|billig;caliente|varm;frío|kall;nuevo|ny;viejo|gammal;rápido|snabb;lento|långsam;fácil|lätt;difícil|svår;bonito|fin"};
-let box={};try{box=JSON.parse(localStorage.getItem('es-glos'))||{}}catch(e){}
-const C=[["Steg 1: Nybörjare",0,5],["Steg 2: Fortsättningskurs",5,8],["Steg 3: Fortsättningskurs, svårare",8,11]];
-const back=n=>C.findIndex(c=>Object.keys(L).slice(c[1],c[2]).includes(n));
-function home(){clear('¡Hola! Lär dig spanska');add('p','Välj en kurs, eller träna glosor.');
-C.forEach((c,i)=>add('button',c[0]+'<small>'+Object.keys(L).slice(c[1],c[2]).join(', ')+'</small>','',()=>course(i)));
-add('button','Glosträning','main',glos)}
-function course(i){const c=C[i];clear(c[0]);add('p','Vilken typ av fraser vill du lära dig?');
-for(const n of Object.keys(L).slice(c[1],c[2]))add('button',n+'<small>'+(best[n]!=null?'Bästa prov: '+best[n]+' av '+words(n).length:words(n).length+' ord och fraser')+'</small>','',()=>menu(n));
-add('button','Tillbaka','',home)}
-function menu(n){clear(n);add('button','Öva fraserna','main',()=>learn(n,0));add('button','Gör provet','main',()=>quiz(n,mix(words(n)),0,0));add('button','Tillbaka','',()=>course(back(n)))}
-const list=t=>G[t].split(';').map(x=>x.split('|'));
-function glos(){clear('Glosträning');add('p','10 ord per omgång. Ord du missar kommer tillbaka direkt. Ett ord är inlärt när du klarat det tre gånger, och de sista gångerna får du säga det på spanska.');
-for(const t in G){const w=list(t);add('button',t+'<small>'+w.filter(x=>box[x[0]]>=3).length+' av '+w.length+' inlärda</small>','',()=>start(t))}
-add('button','Tillbaka','',home)}
-function start(t){const q=mix(list(t)).sort((a,b)=>(box[a[0]]||0)-(box[b[0]]||0)).slice(0,10);card(t,q,0)}
-function card(t,q,done){clear(t);
-if(!q.length){add('div','<b>¡Muy bien!</b><p>Du klarade alla '+done+' orden. Öva igen i morgon så fastnar de bättre.</p>','word');add('button','Ny omgång','main',()=>start(t));add('button','Till glosorna','',glos);return}
-const [es,sv]=q[0],rev=(box[es]||0)>0;add('p',q.length+' ord kvar. '+(rev?'Säg på spanska:':'Vad betyder ordet?'));
-const c=add('div','<b>'+(rev?sv:es)+'</b>','word');
-const show=add('button','Visa svaret','main',()=>{show.remove();stop.remove();c.innerHTML+='<p>'+(rev?es:sv)+'</p>';
-add('button','Lyssna','',()=>say(es));
-const rate=ok=>{box[es]=ok?(box[es]||0)+1:0;try{localStorage.setItem('es-glos',JSON.stringify(box))}catch(e){}
-const r=q.slice(1);if(!ok)r.splice(2,0,q[0]);card(t,r,done+ok)};
-add('button','Jag kunde det','ok',()=>rate(1));add('button','Öva mer på det','no',()=>rate(0));add('button','Avsluta','',glos)});
-const stop=add('button','Avsluta','',glos)}
-function learn(n,i){const w=words(n),[es,sv,ut]=w[i];clear(n);add('p',(i+1)+' av '+w.length);
-add('div','<b>'+es+'</b><p>'+sv+'</p><small>Uttal: '+ut+'</small>','word');
-add('button','Lyssna','',()=>say(es));
-add('button',i+1<w.length?'Nästa ord':'Gör provet','main',()=>i+1<w.length?learn(n,i+1):quiz(n,mix(w),0,0));
-add('button','Tillbaka','',()=>i?learn(n,i-1):menu(n))}
-function quiz(n,q,i,score){clear(n);
-if(i==q.length){best[n]=Math.max(score,best[n]||0);try{localStorage.setItem('es-best',JSON.stringify(best))}catch(e){}
-add('div','<b>'+score+' av '+q.length+'</b><p>'+(score==q.length?'¡Perfecto! Alla rätt.':'Bra jobbat. Öva och försök igen.')+'</p>','word');
-add('button','Till startsidan','main',home);return}
-const [es,sv]=q[i];add('p','Fråga '+(i+1)+' av '+q.length+'. Vad betyder:');add('div','<b>'+es+'</b>','word');
-const alts=mix([sv,...mix(words(n).filter(x=>x[1]!=sv)).slice(0,2).map(x=>x[1])]);let done=false;
-const btns=alts.map(a=>add('button',a,'',e=>{if(done)return;done=true;const right=a==sv;e.currentTarget.className=right?'ok':'no';btns[alts.indexOf(sv)].className='ok';say(es);
-add('button','Fortsätt','main',()=>quiz(n,q,i+1,score+right)).scrollIntoView()}));
-add('button','Avbryt provet','',()=>menu(n))}
+Object.assign(G,{
+"Båt och hamnradio":"el barco|båten;el velero|segelbåten;el puerto|hamnen;el muelle|kajen;el pantalán|bryggan;el amarre|båtplatsen;el ancla|ankaret;la eslora|längden;el calado|djupgåendet;la manga|bredden;babor|babord;estribor|styrbord;la proa|fören;la popa|aktern;el canal|kanalen;la marea|tidvattnet;el viento|vinden;las olas|vågorna;el combustible|bränslet;la avería|motorfelet, felet;el socorro|nödhjälpen;la tripulación|besättningen",
+"Bondgård":"la granja|bondgården;la vaca|kon;el toro|tjuren;el ternero|kalven;el búfalo|buffeln;el cerdo|grisen;la oveja|fåret;la cabra|geten;el caballo|hästen;la gallina|hönan;el gallo|tuppen;el pato|ankan;el perro|hunden;el tractor|traktorn;el remolque|släpet;la cosechadora|skördetröskan;el arado|plogen;la ordeñadora|mjölkmaskinen;la valla|staketet;el establo|ladugården;el heno|höet;el pienso|fodret;el campo|åkern;la pala|spaden"});
+Object.assign(L,{
+"Hemma i praktiken":"¿Dónde está la llave?|Var är nyckeln?;La llave está en la mesa|Nyckeln ligger på bordet;Cierra la puerta, por favor|Stäng dörren, tack;La nevera está en la cocina|Kylskåpet står i köket",
+"Om familjen":"Mi hermana vive en Suecia|Min syster bor i Sverige;Mi hijo tiene diez años|Min son är tio år;Este es mi marido|Det här är min man;Mis abuelos son muy simpáticos|Mina far- och morföräldrar är jättetrevliga",
+"Handla mat":"Quiero un kilo de tomates|Jag vill ha ett kilo tomater;¿Tiene leche y huevos?|Har ni mjölk och ägg?;La sopa está muy buena|Soppan är jättegod;Sin azúcar, por favor|Utan socker, tack",
+"Hitta i stan":"¿Dónde está la farmacia?|Var ligger apoteket?;Un billete para el autobús, por favor|En bussbiljett, tack;El tren sale a las tres|Tåget går klockan tre;El hotel está cerca de la playa|Hotellet ligger nära stranden",
+"Verb i meningar":"Quiero comprar un coche|Jag vill köpa en bil;Tengo que trabajar mañana|Jag måste jobba i morgon;Vamos a comer|Vi ska äta;No puedo dormir|Jag kan inte sova",
+"Beskriv saker":"La casa es grande y bonita|Huset är stort och fint;Es demasiado caro|Det är för dyrt;El agua está fría|Vattnet är kallt;Este coche es muy viejo|Den här bilen är mycket gammal",
+"Radio till hamnen":"Puerto, aquí velero Luna, cambio|Hamnen, här segelbåten Luna, kom;Solicito permiso para entrar en el puerto|Jag begär tillstånd att angöra hamnen;Necesito un amarre para una noche|Jag behöver en båtplats för en natt;Mi eslora es de diez metros|Min båtlängd är tio meter;Tengo una avería en el motor|Jag har motorfel;Necesito combustible|Jag behöver bränsle;Recibido, cambio y corto|Uppfattat, klart slut",
+"Svar från hamnen":"Adelante, le escucho|Kom, jag lyssnar;Manténgase a la espera|Vänta, stanna på passning;Pase al canal nueve|Byt till kanal nio;¿Cuál es su eslora y su calado?|Vad är er längd och ert djupgående?;Amarre en el pantalán dos|Lägg till vid brygga två;No tenemos sitio libre|Vi har ingen ledig plats;Entre con precaución|Gå in med försiktighet;Repita, por favor|Upprepa, tack",
+"På bondgården":"Las vacas están en el establo|Korna är i ladugården;Hay que ordeñar las vacas|Korna måste mjölkas;El tractor no arranca|Traktorn startar inte;Voy a dar de comer a los animales|Jag ska mata djuren;La valla está rota|Staketet är trasigt;Los búfalos están cerca del río|Bufflarna är nära floden"});
+const MER={"Hemma":"el techo|taket;el suelo|golvet;el pasillo|korridoren;el salón|vardagsrummet;el comedor|matsalen;el garaje|garaget;el sótano|källaren;el desván|vinden;el balcón|balkongen;el armario|skåpet;el cajón|byrålådan;el espejo|spegeln;el cuadro|tavlan;el reloj|klockan;el televisor|tv:n;el ordenador|datorn;el teléfono|telefonen;el horno|ugnen;el microondas|mikron;el congelador|frysen;el fregadero|diskhon;el lavabo|handfatet;el grifo|kranen;el jabón|tvålen;el cepillo|borsten;el peine|kammen;el plato|tallriken;el vaso|glaset;el tenedor|gaffeln;el cuchillo|kniven;el mantel|duken;el cubo|hinken;el trapo|trasan;el colchón|madrassen;el edredón|täcket;el enchufe|eluttaget;el cable|sladden;el interruptor|strömbrytaren;el ventilador|fläkten;el radiador|elementet;el timbre|ringklockan;el tejado|yttertaket;el buzón|brevlådan;el piso|lägenheten;el escalón|trappsteget;el estante|hyllan;la pared|väggen;la escalera|trappan;la habitación|rummet;la ducha|duschen;la bañera|badkaret;la lámpara|lampan;la alfombra|mattan;la cortina|gardinen;la almohada|kudden;la manta|filten;la sábana|lakanet;la estantería|bokhyllan;la lavadora|tvättmaskinen;la secadora|torktumlaren;la plancha|strykjärnet;la aspiradora|dammsugaren;la escoba|kvasten;la fregona|moppen;la basura|soporna;la olla|grytan;la sartén|stekpannan;la taza|koppen;la cuchara|skeden;la servilleta|servetten;la botella|flaskan;la cafetera|kaffebryggaren;la tostadora|brödrosten;la esponja|svampen;la pasta de dientes|tandkrämen;la percha|galgen;la maceta|blomkrukan;la chimenea|skorstenen;la terraza|altanen;la entrada|entrén;la cerradura|låset;la bombilla|glödlampan;la pila|batteriet;la vela|stearinljuset;la caja|lådan;limpiar|städa;cocinar|laga mat;lavar|tvätta","Familj och folk":"el nieto|sonsonen;el tío|farbrodern;el primo|kusinen;el sobrino|brorsonen;el novio|pojkvännen;el esposo|äkta maken;el suegro|svärfadern;el cuñado|svågern;el yerno|svärsonen;el bebé|bebisen;el chico|killen;el señor|herrn;el compañero|kamraten;el colega|kollegan;el médico|läkaren;el enfermero|sjuksköterskan;el profesor|läraren;el alumno|eleven;el policía|polismannen;el bombero|brandmannen;el cocinero|kocken;el camarero|servitören;el panadero|bagaren;el carnicero|slaktaren;el pescador|fiskaren;el granjero|bonden;el carpintero|snickaren;el electricista|elektrikern;el fontanero|rörmokaren;el mecánico|mekanikern;el conductor|föraren;el capitán|kaptenen;el marinero|sjömannen;el abogado|advokaten;el contable|revisorn;el ingeniero|ingenjören;el dentista|tandläkaren;el peluquero|frisören;el vendedor|försäljaren;el cliente|kunden;el huésped|gästen;el turista|turisten;el extranjero|utlänningen;el adulto|den vuxne;el anciano|den gamle;la nieta|sondottern;la tía|fastern;la prima|den kvinnliga kusinen;la sobrina|brorsdottern;la novia|flickvännen;la esposa|hustrun;la suegra|svärmodern;la cuñada|svägerskan;la nuera|svärdottern;la niña|flickan;la señora|frun;la señorita|fröken;la pareja|partnern;la familia|familjen;la gente|folket;la persona|personen;la boda|bröllopet;la infancia|barndomen;la juventud|ungdomen;la vejez|ålderdomen;los padres|föräldrarna;los hijos|barnen;los abuelos|mor- och farföräldrarna;los gemelos|tvillingarna;soltero|ogift;casado|gift;divorciado|skild;viudo|änkling;joven|ung;mayor|äldre;menor|yngre;simpático|trevlig;amable|snäll;tímido|blyg;gracioso|rolig;serio|allvarlig;trabajador|arbetsam;perezoso|lat;nacer|födas;crecer|växa;casarse|gifta sig;abrazar|krama;visitar|besöka","Mat":"el pan|brödet;el agua|vattnet;el vino|vinet;el zumo|juicen;el té|teet;el aceite|oljan;el vinagre|vinägern;el ajo|vitlöken;el pepino|gurkan;el pimiento|paprikan;el limón|citronen;el melón|melonen;el melocotón|persikan;el pollo|kycklingen;el cerdo|fläsket;el cordero|lammet;el jamón|skinkan;el chorizo|chorizon;el pescado|fisken;el atún|tonfisken;el salmón|laxen;el bacalao|torsken;el marisco|skaldjuren;el pulpo|bläckfisken;el yogur|yoghurten;el helado|glassen;el pastel|kakan;el chocolate|chokladen;el desayuno|frukosten;el almuerzo|lunchen;el postre|efterrätten;el menú|menyn;el bocadillo|smörgåsen;el maíz|majsen;la patata|potatisen;la zanahoria|moroten;la lechuga|salladen;la fresa|jordgubben;la uva|vindruvan;la pera|päronet;la sandía|vattenmelonen;la piña|ananasen;la cereza|körsbäret;la seta|svampen;la aceituna|oliven;la gamba|räkan;la salchicha|korven;la mantequilla|smöret;la nata|grädden;la harina|mjölet;la pimienta|pepparn;la miel|honungen;la mermelada|sylten;la galleta|kexet;la tortilla|omeletten;la ensalada|salladsrätten;la cena|middagen;la comida|maten;la bebida|drycken;la salsa|såsen;la carta|matsedeln;la cuenta|notan;la propina|dricksen;la ración|portionen;las judías|bönorna;las lentejas|linserna;los guisantes|ärtorna;los frutos secos|nötterna;dulce|söt;salado|salt;amargo|besk;ácido|sur;picante|stark;crudo|rå;cocido|kokt;frito|stekt;asado|ugnsstekt;a la plancha|grillad på häll;maduro|mogen;fresco|färsk;rico|god;tener hambre|vara hungrig;tener sed|vara törstig;pedir|beställa;probar|smaka;cortar|skära;freír|steka;hervir|koka","Stan och resan":"el centro|centrum;el barrio|kvarteret;el puente|bron;el parque|parken;el museo|museet;el cine|bion;el teatro|teatern;el restaurante|restaurangen;el bar|baren;el supermercado|stormarknaden;el ayuntamiento|stadshuset;el colegio|skolan;el hostal|vandrarhemmet;el aparcamiento|parkeringen;el semáforo|trafikljuset;el cruce|korsningen;el paso de peatones|övergångsstället;el coche|bilen;el taxi|taxin;el avión|flygplanet;el metro|tunnelbanan;el vuelo|flyget;el pasaporte|passet;el equipaje|bagaget;el asiento|sätet;el horario|tidtabellen;el retraso|förseningen;el viaje|resan;el mapa|kartan;el cajero|bankomaten;el precio|priset;el dinero|pengarna;el cambio|växeln;la ciudad|staden;la plaza|torget;la avenida|avenyn;la esquina|hörnet;la acera|trottoaren;la carretera|landsvägen;la autopista|motorvägen;la iglesia|kyrkan;la biblioteca|biblioteket;la panadería|bageriet;la carnicería|charken;la librería|bokhandeln;la comisaría|polisstationen;la oficina|kontoret;la gasolinera|bensinstationen;la parada|hållplatsen;la bicicleta|cykeln;la moto|motorcykeln;la salida|utgången;la llegada|ankomsten;la puerta de embarque|gaten;la aduana|tullen;la frontera|gränsen;la reserva|bokningen;la llave|nyckeln;la recepción|receptionen;la mochila|ryggsäcken;la tarjeta|kortet;la dirección|adressen;la isla|ön;la montaña|berget;cerca|nära;lejos|långt bort;a la derecha|till höger;a la izquierda|till vänster;todo recto|rakt fram;aquí|här;allí|där;abierto|öppet;cerrado|stängt;girar|svänga;cruzar|korsa;llegar|komma fram;salir|gå ut;viajar|resa;reservar|boka;aparcar|parkera","Verb":"vivir|bo;querer|vilja;poder|kunna;decir|säga;tomar|ta;coger|fånga;poner|lägga;traer|hämta hit;llevar|bära;pedir|be om;preguntar|fråga;responder|svara;escuchar|lyssna;oír|höra;mirar|titta;leer|läsa;escribir|skriva;aprender|lära sig;enseñar|lära ut;entender|förstå;pensar|tänka;creer|tro;recordar|minnas;olvidar|glömma;conocer|känna till;buscar|leta;encontrar|hitta;perder|förlora;ganar|vinna;pagar|betala;vender|sälja;costar|kosta;abrir|öppna;cerrar|stänga;entrar|gå in;salir|gå ut;llegar|anlända;volver|återvända;esperar|vänta;andar|gå till fots;correr|springa;nadar|simma;conducir|köra;viajar|resa;volar|flyga;subir|gå upp;bajar|gå ner;sentarse|sätta sig;levantarse|gå upp ur sängen;acostarse|lägga sig;despertarse|vakna;ducharse|duscha;vestirse|klä på sig;lavar|tvätta;limpiar|städa;cocinar|laga mat;cortar|skära;construir|bygga;arreglar|laga;romper|ha sönder;usar|använda;necesitar|behöva;ayudar|hjälpa;llamar|ringa;enviar|skicka;recibir|få;empezar|börja;terminar|sluta;continuar|fortsätta;parar|stanna;intentar|försöka;gustar|tycka om;amar|älska;odiar|hata;sentir|känna;reír|skratta;llorar|gråta;cantar|sjunga;bailar|dansa;jugar|leka;pescar|fiska;sembrar|så;cargar|lasta;tirar|kasta;empujar|trycka på;medir|mäta","Beskriva":"alto|hög;bajo|låg;largo|lång;corto|kort;ancho|bred;estrecho|smal;gordo|tjock;delgado|mager;pesado|tung;ligero|lätt i vikt;fuerte|stark;débil|svag;duro|hård;blando|mjuk;suave|len;áspero|sträv;limpio|ren;sucio|smutsig;seco|torr;mojado|blöt;lleno|full;vacío|tom;abierto|öppen;cerrado|stängd;roto|trasig;entero|hel;joven|ung;antiguo|uråldrig;moderno|modern;feo|ful;hermoso|vacker;claro|ljus;oscuro|mörk;rojo|röd;azul|blå;verde|grön;amarillo|gul;negro|svart;blanco|vit;gris|grå;marrón|brun;naranja|orange;rosa|rosa;morado|lila;redondo|rund;cuadrado|fyrkantig;plano|platt;recto|rak;curvo|böjd;profundo|djup;cercano|närliggande;lejano|avlägsen;temprano|tidig;tarde|sen;feliz|lycklig;triste|ledsen;cansado|trött;enfadado|arg;contento|nöjd;nervioso|nervös;tranquilo|lugn;ocupado|upptagen;libre|ledig;enfermo|sjuk;sano|frisk;rico|rik;pobre|fattig;inteligente|intelligent;tonto|dum;valiente|modig;cobarde|feg;generoso|generös;tacaño|snål;educado|artig;peligroso|farlig;seguro|säker;importante|viktig;posible|möjlig;imposible|omöjlig;correcto|korrekt;falso|falsk;igual|lika;diferente|olik;extraño|konstig;interesante|intressant;aburrido|tråkig;divertido|kul;ruidoso|högljudd;silencioso|tyst","Båt och hamnradio":"el timón|rodret;el mástil|masten;el casco|skrovet;el motor|motorn;el cabo|tampen;el nudo|knuten;el chaleco salvavidas|flytvästen;el bote salvavidas|livbåten;el aro salvavidas|livbojen;el extintor|brandsläckaren;el faro|fyren;el rumbo|kursen;el norte|norr;el sur|söder;el este|öster;el oeste|väster;el oleaje|sjögången;el temporal|stormen;el barómetro|barometern;el radar|radarn;el indicativo|anropssignalen;el emisor|sändaren;el mensaje|meddelandet;el práctico|lotsen;el astillero|varvet;el varadero|upptagningsplatsen;el dique|vågbrytaren;el fondeadero|ankarplatsen;el noray|pollaren;el winche|vinschen;el camarote|hytten;el remo|åran;el depósito|tanken;el filtro|filtret;el fuego|branden;el herido|den skadade;el náufrago|den skeppsbrutne;el remolcador|bogserbåten;el ferry|färjan;el yate|yachten;el buque|fartyget;el pesquero|fiskebåten;el banco de arena|sandbanken;el arrecife|revet;la cubierta|däcket;la quilla|kölen;la hélice|propellern;la vela mayor|storseglet;la driza|fallet;la escota|skotet;la defensa|fendern;la baliza|pricken;la boya|bojen;la bengala|nödraketen;la brújula|kompassen;la carta náutica|sjökortet;la posición|positionen;la latitud|latituden;la longitud|longituden;la profundidad|djupet;la milla náutica|distansminuten;la velocidad|farten;la niebla|dimman;la tormenta|ovädret;la previsión|prognosen;la costa|kusten;la bahía|viken;la bocana|hamninloppet;la capitanía|hamnkontoret;la batería|batteriet;la bomba de achique|länspumpen;la vía de agua|läckan;la emergencia|nödsituationen;la urgencia|brådskande läget;la radio|radion;la antena|antennen;la llamada|anropet;la bandera|flaggan;la gasolinera náutica|sjömacken;fondear|ankra;atracar|lägga till;zarpar|avgå;amarrar|förtöja;remolcar|bogsera;navegar|segla;achicar|länsa;virar|stagvända;encallar|gå på grund;hundirse|sjunka;a la deriva|på drift;cambio|kom;recibido|uppfattat;afirmativo|ja över radio;negativo|nej över radio;corto|klart slut","Bondgård":"el burro|åsnan;el cordero|lammet;el cabrito|killingen;el potro|fölet;el cochinillo|spädgrisen;el pollito|kycklingungen;el pavo|kalkonen;el ganso|gåsen;el conejo|kaninen;el gato|katten;el ratón|musen;el zorro|räven;el lobo|vargen;el carnero|baggen;el buey|oxen;el rebaño|hjorden;el granero|spannmålsladan;el gallinero|hönshuset;el corral|fållan;el abrevadero|vattentråget;el comedero|fodertråget;el pozo|brunnen;el silo|silon;el molino|kvarnen;el invernadero|växthuset;el huerto|köksträdgården;el prado|ängen;el pasto|betet;el bosque|skogen;el árbol|trädet;el suelo|marken;el abono|gödseln;el estiércol|stallgödseln;el trigo|vetet;el maíz|majsen;el arroz|riset;el centeno|rågen;el girasol|solrosen;el rastrillo|krattan;el pico|hackan;el hacha|yxan;el martillo|hammaren;el cubo|hinken;el saco|säcken;el tubo|röret;el generador|generatorn;el compresor|kompressorn;el camión|lastbilen;el carro|kärran;el cultivador|kultivatorn;el pulverizador|sprutan;el motocultor|jordfräsen;el surco|fåran;el riego|bevattningen;la yegua|stoet;la cerda|suggan;la abeja|biet;la colmena|bikupan;la rata|råttan;la oveja negra|det svarta fåret;la cuadra|stallet;la pocilga|svinstian;la cerca eléctrica|elstängslet;la cuerda|repet;la cadena|kedjan;la horca|högaffeln;la guadaña|lien;la hoz|skäran;la azada|hackjärnet;la carretilla|skottkärran;la sierra|sågen;la motosierra|motorsågen;la sembradora|såmaskinen;la segadora|slåttermaskinen;la empacadora|balpressen;la bomba de agua|vattenpumpen;la semilla|fröet;la cosecha|skörden;la siembra|sådden;la cebada|kornet;la avena|havren;la paja|halmen;la hierba|gräset;la tierra|jorden;la raíz|roten;la hoja|bladet;la lana|ullen;la leche|mjölken;la finca|gården;ordeñar|mjölka;cosechar|skörda;sembrar|så;regar|vattna;arar|plöja;pastar|beta;alimentar|utfodra;esquilar|klippa får"};
+for(const k in MER){const h=new Set(G[k].split(';').map(x=>x.split('|')[0]));G[k]+=MER[k].split(';').filter(x=>{const e=x.split('|')[0];return !h.has(e)&&h.add(e)}).map(x=>';'+x).join('')}
+G['Stan och resan']+=';la fuente|fontänen;el castillo|slottet;la catedral|katedralen;el ascensor|hissen;la taquilla|biljettluckan;el andén|perrongen;la aseguradora|försäkringsbolaget;el folleto|broschyren;la excursión|utflykten;el guía|guiden'
+const app=document.getElementById('app'),DAY=864e5,WAIT=[0,1,3,7,16,35];
+let S={};try{S=JSON.parse(localStorage.getItem('es-sr'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('es-sr',JSON.stringify(S))}catch(e){}};
+const parse=t=>t.split(';').map(x=>x.split('|'));
+const U={};for(const n in L)U[n]=parse(L[n]);for(const n in G)U[n]=parse(G[n]);
+const ALL=Object.values(U).flat(),names=Object.keys(L);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function add(tag,html,cls,fn){const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;if(fn)e.onclick=fn;app.append(e);return e}
+let rec=null;function stopMic(){if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.abort();rec=null}}
+function clear(){stopMic();app.innerHTML='';scrollTo(0,0)}
+function say(t,r){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('…',''));u.lang='es-ES';u.rate=r||.85;speechSynthesis.speak(u)}
+const due=()=>ALL.filter(x=>S[x[0]]&&S[x[0]].d<=Date.now());
+function home(){clear();const d=due().length;
+add('div','<h1>¡Hola!</h1><p>'+Object.keys(S).length+' ord och fraser påbörjade. '+d+' att repetera nu.</p><p>Lite varje dag slår långa pass ibland.</p>','hero');
+const next=Object.keys(U).find(n=>U[n].some(x=>!S[x[0]]));
+add('button','Starta dagens pass','main',()=>session(mix(due()).slice(0,8).concat(next?U[next].filter(x=>!S[x[0]]).slice(0,d>5?2:4):[])));
+[['Steg 1: Nybörjare',names.slice(0,5).concat('Hemma i praktiken','Om familjen','Handla mat','Hitta i stan')],['Steg 2: Fortsättningskurs',names.slice(5,8).concat('Verb i meningar','Beskriv saker','På bondgården')],['Steg 3: Fortsättningskurs, svårare',names.slice(8,11).concat('Radio till hamnen','Svar från hamnen')],['Glosor',Object.keys(G)]].forEach(([t,l])=>add('button',t+'<small>'+l.join(', ')+'</small>','',()=>group(t,l)))}
+function group(t,l){clear();add('h1',t);l.forEach(n=>add('button',n+'<small>'+U[n].filter(x=>S[x[0]]&&S[x[0]].b>=3).length+' av '+U[n].length+' sitter</small>','',()=>session([...U[n]].sort((a,b)=>(S[a[0]]?S[a[0]].d:0)-(S[b[0]]?S[b[0]].d:0)).slice(0,8))));add('button','Tillbaka','',home)}
+function session(items){if(!items.length)return home();step(items.map(x=>({x,again:false})),0,items.length)}
+function step(q,done,total){clear();
+if(!q.length){add('div','¡Muy bien!<small>Passet är klart. Kom tillbaka i morgon, då sitter det bättre.</small>','big');add('button','Till startsidan','main',home);return}
+const bar=add('progress','');bar.max=total;bar.value=done;
+const it=q[0],[es,sv,ut]=it.x,box=S[es]?S[es].b:0;
+const finish=ok=>{if(!it.again){S[es]={b:ok?Math.min(box+1,5):0,d:0};S[es].d=Date.now()+WAIT[S[es].b]*DAY;save()}
+const r=q.slice(1);if(!ok)r.splice(2,0,{x:it.x,again:true});step(r,done+(ok?1:0),total)};
+const result=(ok,msg)=>{add('div',es+'<small>'+sv+'</small>'+(msg?'<small>'+msg+'</small>':''),'big '+(ok?'ok':'no'));say(es);add('button','Fortsätt','main',()=>finish(ok)).scrollIntoView()};
+if(!S[es]&&!it.again){add('p','Nytt. Lyssna och säg efter.');add('div',es+'<small>'+sv+'</small>'+(ut?'<small>Uttal: '+ut+'</small>':''),'big');
+add('button','Lyssna','',()=>say(es));add('button','Lyssna långsamt','',()=>say(es,.55));mic(es,()=>{});add('button','Fortsätt','main',()=>finish(true));say(es)}
+else if(box<2){add('p','Lyssna. Vad betyder det?');add('button','Spela upp','main',()=>say(es));say(es);add('button','Visa texten','',e=>e.currentTarget.innerHTML=es);
+let done1=false;mix([sv,...mix(ALL.filter(x=>x[1]!=sv)).slice(0,2).map(x=>x[1])]).forEach(a=>add('button',a,'',()=>{if(done1)return;done1=true;result(a==sv)}))}
+else if(box<4){add('p','Skriv på spanska:');add('div',sv,'big');const i=add('input','');i.setAttribute('autocapitalize','off');i.setAttribute('aria-label','Ditt svar');
+const b=add('button','Rätta','main',()=>{b.remove();result(match(i.value,es)>=.85,'Du skrev: '+i.value.replace(/</g,'&lt;'))})}
+else{add('p','Säg det på spanska:');add('div',sv,'big');let shown=false;const show=()=>{if(shown)return;shown=true;add('div',es,'big');add('button','Jag sa rätt','ok',()=>finish(true));add('button','Öva mer','no',()=>finish(false))};
+mic(es,ok=>{if(ok&&!shown){shown=true;result(true,'Uppfattat!')}});add('button','Visa svaret','',show)}
+add('button','Avsluta','',home)}
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim();
+const NUM={1:'uno',2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez'};
+function match(a,b){a=norm(a);a=NUM[a]||a;b=norm(b);const r=[...Array(b.length+1).keys()];
+for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,p+(a[i-1]!=b[j-1]));p=t}}return 1-r[b.length]/Math.max(a.length,b.length,1)}
+function mic(es,cb){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){add('p','Mikrofonövningen stöds inte här. Prova Chrome.');return}
+const b=add('button','🎤 Säg det','main'),out=add('p','');out.setAttribute('role','status');
+b.onclick=()=>{stopMic();const r=rec=new R();r.lang='es-ES';r.maxAlternatives=3;out.textContent='Lyssnar…';if(window.speechSynthesis)speechSynthesis.cancel();
+r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript),ok=alts.some(a=>match(a,es)>=.8);out.textContent=(ok?'Bra, jag förstod dig. ':'Inte riktigt. ')+'Jag hörde: '+alts[0];cb(ok)};
+r.onerror=e=>out.textContent=e.error=='not-allowed'?'Tillåt mikrofonen i webbläsaren och försök igen.':'Jag hörde inget. Försök igen.';
+r.onend=()=>{if(out.textContent=='Lyssnar…')out.textContent='Jag hörde inget. Försök igen.'};try{r.start()}catch(e){out.textContent='Mikrofonen kunde inte starta. Försök igen.'}}}
 home();
-</script>
-</body>
-</html>
+</script></body></html>
