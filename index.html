@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spanska för nybörjare</title>
+<meta name="claude:search" content="En app på svenska för nybörjare i spanska. Man övar ord och fraser på ordkort med uttal och gör korta flervalsprov. Lektionerna handlar om hälsningar, presentationer, siffror, mat och resor.">
+<style>
+:root{--bg:#f3f7fb;--card:#fff;--ink:#14243a;--soft:#5a6b82;--blue:#1d4ed8;--sun:#ffc83d;--ok:#c9efd4;--no:#ffd5d0;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#19283f;--ink:#eef4ff;--soft:#a9b9d0;--blue:#7ea6ff;--ok:#1d5134;--no:#6b2c2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a2b;--card:#19283f;--ink:#eef4ff;--soft:#a9b9d0;--blue:#7ea6ff;--ok:#1d5134;--no:#6b2c2a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1.2rem}
+h1{font-size:1.8rem;margin:.3rem 0}p{color:var(--soft)}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:.9rem 1rem;width:100%;margin:.35rem 0;text-align:left;cursor:pointer}
+button:focus-visible{border-color:var(--blue)}
+.main{background:var(--sun);color:#14243a;text-align:center;font-weight:700}
+.word{background:var(--card);border-bottom:8px solid var(--sun);border-radius:18px;padding:2.2rem 1rem;text-align:center;margin:1rem 0}
+.word b{display:block;font-size:2.2rem;color:var(--blue)}
+.ok{background:var(--ok)}.no{background:var(--no)}
+small{display:block;color:var(--soft)}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+// Varje rad: spanska | svenska | uttal
+const L={
+"Hälsningar":"Hola|Hej|å-la;Buenos días|God morgon|boé-nås di-as;Buenas noches|God natt|boé-nas nå-tjes;Adiós|Hej då|a-diås;Por favor|Snälla|pår fa-vår;Gracias|Tack|gra-sias;Perdón|Förlåt|pär-dån",
+"Presentera dig":"Me llamo…|Jag heter…|me jamå;¿Cómo te llamas?|Vad heter du?|kåmå te jamas;Soy de Suecia|Jag är från Sverige|såj de soé-sia;¿Qué tal?|Hur är läget?|ke tal;Muy bien|Jättebra|moj bien;No entiendo|Jag förstår inte|nå en-tien-då",
+"Siffror":"uno|ett|o-nå;dos|två|dås;tres|tre|tres;cuatro|fyra|koa-trå;cinco|fem|sin-kå;seis|sex|sejs;siete|sju|sie-te;ocho|åtta|å-tjå;nueve|nio|noé-ve;diez|tio|dies",
+"Mat och dryck":"agua|vatten|a-goa;café|kaffe|ka-fe;cerveza|öl|ser-ve-sa;pan|bröd|pan;pollo|kyckling|på-jå;pescado|fisk|pes-ka-då;La cuenta, por favor|Notan, tack|la koen-ta pår fa-vår",
+"På resan":"¿Dónde está…?|Var ligger…?|dån-de es-ta;¿Cuánto cuesta?|Vad kostar det?|koan-tå koes-ta;el baño|toaletten|el ba-njå;a la derecha|till höger|a la de-re-tja;a la izquierda|till vänster|a la is-kier-da;Ayuda|Hjälp|a-jo-da"};
+const app=document.getElementById('app');
+let best={};try{best=JSON.parse(localStorage.getItem('es-best'))||{}}catch(e){}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=n=>L[n].split(';').map(x=>x.split('|'));
+function say(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('…',''));u.lang='es-ES';u.rate=.8;speechSynthesis.speak(u)}
+function add(tag,html,cls,fn){const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;if(fn)e.onclick=fn;app.append(e);return e}
+function clear(title){app.innerHTML='';add('h1',title)}
+function home(){clear('¡Hola! Lär dig spanska');add('p','Börja överst. Öva orden först och gör sedan provet.');
+for(const n in L)add('button',n+'<small>'+(best[n]!=null?'Bästa prov: '+best[n]+' av '+words(n).length:words(n).length+' ord och fraser')+'</small>','',()=>menu(n))}
+function menu(n){clear(n);add('button','Öva orden','main',()=>learn(n,0));add('button','Gör provet','main',()=>quiz(n,mix(words(n)),0,0));add('button','Tillbaka','',home)}
+function learn(n,i){const w=words(n),[es,sv,ut]=w[i];clear(n);add('p',(i+1)+' av '+w.length);
+add('div','<b>'+es+'</b><p>'+sv+'</p><small>Uttal: '+ut+'</small>','word');
+add('button','Lyssna','',()=>say(es));
+add('button',i+1<w.length?'Nästa ord':'Gör provet','main',()=>i+1<w.length?learn(n,i+1):quiz(n,mix(w),0,0));
+add('button','Tillbaka','',()=>i?learn(n,i-1):menu(n))}
+function quiz(n,q,i,score){clear(n);
+if(i==q.length){best[n]=Math.max(score,best[n]||0);try{localStorage.setItem('es-best',JSON.stringify(best))}catch(e){}
+add('div','<b>'+score+' av '+q.length+'</b><p>'+(score==q.length?'¡Perfecto! Alla rätt.':'Bra jobbat. Öva och försök igen.')+'</p>','word');
+add('button','Till startsidan','main',home);return}
+const [es,sv]=q[i];add('p','Fråga '+(i+1)+' av '+q.length+'. Vad betyder:');add('div','<b>'+es+'</b>','word');
+const alts=mix([sv,...mix(words(n).filter(x=>x[1]!=sv)).slice(0,2).map(x=>x[1])]);let done=false;
+const btns=alts.map(a=>add('button',a,'',e=>{if(done)return;done=true;const right=a==sv;e.currentTarget.className=right?'ok':'no';btns[alts.indexOf(sv)].className='ok';say(es);
+add('button','Fortsätt','main',()=>quiz(n,q,i+1,score+right)).scrollIntoView()}));
+add('button','Avbryt provet','',()=>menu(n))}
+home();
+</script>
+</body>
+</html>
